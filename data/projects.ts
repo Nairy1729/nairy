@@ -10,6 +10,7 @@ export interface Project {
   status: "Published" | "Production" | "Completed";
   githubUrl?: string;
   liveUrl?: string;
+  privacyUrl?: string;
   metrics?: string;
   isStagingPlaceholder?: boolean;
   badge?: string;
@@ -91,6 +92,7 @@ export const projects: Project[] = [
     status: "Published",
     badge: "Published Android App",
     liveUrl: "https://github.com/Nairy1729/Lexora/releases/tag/v1.0.0",
+    privacyUrl: "/lexora/privacy-policy",
     githubUrl: "https://github.com/Nairy1729/Lexora",
     isStagingPlaceholder: false,
     architectureNotes: [
@@ -118,12 +120,86 @@ export const projects: Project[] = [
     status: "Published",
     badge: "Published Android App",
     liveUrl: "https://github.com/Nairy1729/WordDrop/releases/download/v1.0.0/worddrop.apk",
+    privacyUrl: "/worddrop/privacy-policy",
     githubUrl: "https://github.com/Nairy1729/WordDrop",
     isStagingPlaceholder: false,
     architectureNotes: [
       "Offline-first local vocabulary cache with Room DB",
       "Python data pipeline for curated vocabulary ingestion & linguistic categorization",
       "Android Lock Screen, notification listener, and home screen widget providers"
+    ]
+  },
+  {
+    id: "verya",
+    title: "Verya",
+    subtitle: "On-Device Audio Clip & Floating Soundboard App",
+    category: "Android Application",
+    description:
+      "An Android application for extracting, trimming, organizing, and sharing sound clips completely on-device. Built with Kotlin, Jetpack Compose, Room DB, Media3, and MediaCodec AAC-LC processing, featuring an optional floating overlay soundboard, sound packs, and SHA-256-verified ZIP backups.",
+    highlights: [
+      "On-device MediaExtractor & MediaCodec pipeline decoding audio/video imports to bounded PCM and AAC-LC M4A clips",
+      "Room database + private file storage tracking clips, tags, favourites, sticker packs, waveforms, and recent activity",
+      "Opt-in Floating Soundboard using Android overlay (SYSTEM_ALERT_WINDOW) and foreground-app matching via Usage Access",
+      "Zero network permissions, ads, or analytics in the v1.2.0 PhonePe Appstore customer build with local ZIP backup/restore"
+    ],
+    technologies: [
+      "Kotlin",
+      "Jetpack Compose",
+      "Material 3",
+      "Android SDK",
+      "Room DB",
+      "Media3 / ExoPlayer",
+      "MediaCodec",
+      "WorkManager"
+    ],
+    featured: true,
+    status: "Published",
+    badge: "Published Android App",
+    liveUrl: "/verya/privacy-policy",
+    privacyUrl: "/verya/privacy-policy",
+    githubUrl: "https://github.com/Nairy1729/Soundly",
+    isStagingPlaceholder: false,
+    architectureNotes: [
+      "MediaExtractor + MediaCodec + MediaMuxer on-device audio pipeline with non-destructive original clip retention",
+      "Serialized Room + file repository with orphan cleanup and SHA-256 manifest verification on ZIP restore",
+      "Android FileProvider sharing with scoped temporary read permissions for WhatsApp & system share sheets",
+      "Customer build (com.soundly.audiostickers v1.2.0) removes INTERNET permission and disables cloud/device backups"
+    ]
+  },
+  {
+    id: "rung-rivals",
+    title: "Rung Rivals",
+    subtitle: "Offline Word-Ladder Duel & Daily Puzzle",
+    category: "Android Application",
+    description:
+      "An offline-first English word-ladder puzzle game inspired by Lewis Carroll's Doublets. Supports two-player Pass & Play on one device, three difficulty tiers against an on-device computer opponent, and deterministic Daily Ladder challenges wrapped for Android with Capacitor 8.",
+    highlights: [
+      "Wildcard bucket graph indexing 1,027 three-letter and 3,942 four-letter dictionary words for O(L) legal move validation",
+      "Breadth-First Search (BFS) shortest-path solver generating guaranteed-solvable Easy, Medium, and Hard puzzles plus optimal Par hints",
+      "Three offline modes—Pass & Play, Vs. Computer AI, and Daily Ladder—with Best-of-3/5 parity alternation and turn timers",
+      "Positional match underlining, synthesized Web Audio API feedback, and zero ads, analytics, or server connections in release"
+    ],
+    technologies: [
+      "TypeScript",
+      "React 18",
+      "Capacitor 8",
+      "Android",
+      "Tailwind CSS",
+      "Framer Motion",
+      "BFS Graph Engine",
+      "Web Audio API"
+    ],
+    featured: true,
+    status: "Published",
+    badge: "Published Android App",
+    liveUrl: "/rung-rivals/privacy-policy",
+    privacyUrl: "/rung-rivals/privacy-policy",
+    githubUrl: "https://github.com/Nairy1729",
+    isStagingPlaceholder: false,
+    architectureNotes: [
+      "Pre-indexed wildcard adjacency buckets paired with BFS pathfinding for instant move validation and hints",
+      "Curated 2,812-word puzzle seed list supporting Casual and Sudden-Death stalemate rules with no-repeat cycle bans",
+      "PhonePe Appstore offline release disables Supabase rooms completely and stores settings & progress in localStorage"
     ]
   },
   {

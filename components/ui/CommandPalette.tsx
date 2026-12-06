@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
 import {
   Search,
   FolderGit2,
@@ -31,6 +32,7 @@ interface CommandPaletteProps {
 }
 
 export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
+  const router = useRouter();
   const [query, setQuery] = useState("");
   const [copied, setCopied] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -141,6 +143,20 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
       action: () => scrollToSection("worddrop")
     },
     {
+      id: "proj-verya",
+      label: "Verya (On-Device Audio Clip & Floating Soundboard App)",
+      category: "Projects",
+      icon: <FolderGit2 className="w-4 h-4 text-[#78E2CD]" />,
+      action: () => scrollToSection("verya")
+    },
+    {
+      id: "proj-rungrivals",
+      label: "Rung Rivals (Offline Word-Ladder Duel & Daily Puzzle)",
+      category: "Projects",
+      icon: <FolderGit2 className="w-4 h-4 text-emerald-400" />,
+      action: () => scrollToSection("rung-rivals")
+    },
+    {
       id: "proj-anotherlife",
       label: "Another Life (Interactive Storytelling & Cinematic Experience)",
       category: "Projects",
@@ -196,6 +212,36 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
       action: () => {
         window.open("https://github.com/Nairy1729/WordDrop/releases/download/v1.0.0/worddrop.apk", "_blank");
         onClose();
+      }
+    },
+    {
+      id: "action-open-verya-repo",
+      label: "View Verya Source Code (Soundly on GitHub)",
+      category: "Actions",
+      icon: <ExternalLink className="w-4 h-4 text-[#78E2CD]" />,
+      action: () => {
+        window.open("https://github.com/Nairy1729/Soundly", "_blank");
+        onClose();
+      }
+    },
+    {
+      id: "action-open-verya-privacy",
+      label: "Open Verya Privacy Policy (knairy.ink/verya/privacy-policy)",
+      category: "Actions",
+      icon: <ExternalLink className="w-4 h-4 text-[#78E2CD]" />,
+      action: () => {
+        onClose();
+        router.push("/verya/privacy-policy");
+      }
+    },
+    {
+      id: "action-open-rungrivals-privacy",
+      label: "Open Rung Rivals Privacy Policy (knairy.ink/rung-rivals/privacy-policy)",
+      category: "Actions",
+      icon: <ExternalLink className="w-4 h-4 text-emerald-400" />,
+      action: () => {
+        onClose();
+        router.push("/rung-rivals/privacy-policy");
       }
     },
     {

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import {
   Download,
   Globe,
@@ -14,7 +15,10 @@ import {
   ShieldCheck,
   Workflow,
   Smartphone,
-  CheckCircle2
+  CheckCircle2,
+  Headphones,
+  Volume2,
+  Layers
 } from "lucide-react";
 import { GithubIcon } from "@/components/ui/Icons";
 
@@ -31,10 +35,48 @@ interface Project {
     url: string;
     isDownload?: boolean;
   };
+  privacyUrl?: string;
   githubUrl?: string;
   gradient: string;
-  previewGraphic: "jobhunter" | "lexora" | "worddrop" | "offerpilot" | "cds" | "anotherlife";
+  previewGraphic:
+    | "jobhunter"
+    | "lexora"
+    | "worddrop"
+    | "verya"
+    | "rungrivals"
+    | "offerpilot"
+    | "cds"
+    | "anotherlife";
   featured?: boolean;
+}
+
+function ProjectActionLink({
+  link,
+  className,
+  children,
+}: {
+  link: Project["primaryLink"];
+  className: string;
+  children: React.ReactNode;
+}) {
+  if (link.url.startsWith("/") && !link.isDownload) {
+    return (
+      <Link href={link.url} className={className}>
+        {children}
+      </Link>
+    );
+  }
+  return (
+    <a
+      href={link.url}
+      target={link.url.startsWith("#") ? "_self" : "_blank"}
+      rel="noreferrer"
+      download={link.isDownload}
+      className={className}
+    >
+      {children}
+    </a>
+  );
 }
 
 export function Projects3D() {
@@ -112,6 +154,7 @@ export function Projects3D() {
         url: "https://github.com/Nairy1729/Lexora/releases/tag/v1.0.0",
         isDownload: true
       },
+      privacyUrl: "/lexora/privacy-policy",
       githubUrl: "https://github.com/Nairy1729/Lexora",
       gradient: "from-amber-500/20 via-orange-950/30 to-[#000319]",
       previewGraphic: "lexora",
@@ -131,9 +174,65 @@ export function Projects3D() {
         url: "https://github.com/Nairy1729/WordDrop/releases/download/v1.0.0/worddrop.apk",
         isDownload: true
       },
+      privacyUrl: "/worddrop/privacy-policy",
       githubUrl: "https://github.com/Nairy1729/WordDrop",
       gradient: "from-[#00ff99]/20 via-emerald-900/30 to-[#000319]",
       previewGraphic: "worddrop"
+    },
+    {
+      id: "verya",
+      title: "Verya — Soundboard & Clips",
+      category: "Kotlin & Android",
+      tagline: "Say it with sound. Extract, trim & share on-device.",
+      description:
+        "An Android sound-clip studio for extracting audio from media files, trimming waveforms cleanly, organizing custom packs, and sharing clips via WhatsApp or an opt-in floating overlay soundboard.",
+      stats: "v1.2.0 Release · Kotlin · Compose · MediaCodec",
+      tech: [
+        "Kotlin",
+        "Jetpack Compose",
+        "Material 3",
+        "Room DB",
+        "Media3 / ExoPlayer",
+        "MediaCodec",
+        "FileProvider"
+      ],
+      primaryLink: {
+        label: "View Source Code",
+        url: "https://github.com/Nairy1729/Soundly"
+      },
+      privacyUrl: "/verya/privacy-policy",
+      githubUrl: "https://github.com/Nairy1729/Soundly",
+      gradient: "from-[#78E2CD]/20 via-teal-950/40 to-[#000319]",
+      previewGraphic: "verya",
+      featured: true
+    },
+    {
+      id: "rung-rivals",
+      title: "Rung Rivals — Word Ladder",
+      category: "Android Puzzle Game",
+      tagline: "Transform one letter per turn. Bridge START to TARGET.",
+      description:
+        "An offline-first English word-ladder duel game inspired by Lewis Carroll's Doublets. Features Pass & Play, 3 computer AI difficulties, and deterministic Daily Ladder challenges powered by a BFS shortest-path solver.",
+      stats: "v1.0 Release · TypeScript · Capacitor 8 · 4,969 Words",
+      tech: [
+        "TypeScript",
+        "React 18",
+        "Capacitor 8",
+        "Android",
+        "Tailwind CSS",
+        "Framer Motion",
+        "BFS Graph",
+        "Web Audio API"
+      ],
+      primaryLink: {
+        label: "Privacy Policy",
+        url: "/rung-rivals/privacy-policy"
+      },
+      privacyUrl: "/rung-rivals/privacy-policy",
+      githubUrl: "https://github.com/Nairy1729",
+      gradient: "from-emerald-500/20 via-[#23634e]/30 to-[#000319]",
+      previewGraphic: "rungrivals",
+      featured: true
     },
     {
       id: "offerpilot",
@@ -329,6 +428,92 @@ export function Projects3D() {
                   </div>
                 )}
 
+                {/* Verya Graphic */}
+                {project.previewGraphic === "verya" && (
+                  <div className="relative z-10 w-52 sm:w-60 h-36 rounded-2xl bg-[#0C1718]/95 border border-[#78E2CD]/35 p-3 shadow-2xl flex flex-col justify-between transform group-hover:scale-105 transition-transform duration-500">
+                    <div className="flex items-center justify-between text-[10px] font-mono">
+                      <span className="text-[#78E2CD] font-bold flex items-center gap-1.5">
+                        <Headphones className="w-3 h-3 text-[#78E2CD]" />
+                        VERYA
+                      </span>
+                      <span className="text-white/50 text-[9px] uppercase tracking-wider">
+                        ANDROID · V1.2.0
+                      </span>
+                    </div>
+
+                    {/* Waveform & Soundboard Pill */}
+                    <div className="my-auto space-y-2">
+                      <div className="flex items-center justify-center gap-1 h-7">
+                        {[32, 68, 48, 92, 56, 84, 42, 76, 60, 88, 45, 70, 36].map((pct, idx) => (
+                          <span
+                            key={idx}
+                            style={{ height: `${pct}%` }}
+                            className={`w-1 rounded-full ${
+                              idx % 3 === 0 ? "bg-[#78E2CD]" : "bg-[#78E2CD]/55"
+                            }`}
+                          />
+                        ))}
+                      </div>
+                      <div className="text-center text-[9px] font-mono text-[#A0F4E3]/80">
+                        Audio Extractor · Floating Soundboard
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between text-[9px] font-mono text-white/50 border-t border-white/[0.08] pt-1">
+                      <span className="text-[#78E2CD]">MEDIACODEC · ROOM</span>
+                      <span className="text-emerald-400">ON-DEVICE</span>
+                    </div>
+                  </div>
+                )}
+
+                {/* Rung Rivals Graphic */}
+                {project.previewGraphic === "rungrivals" && (
+                  <div className="relative z-10 w-52 sm:w-60 h-36 rounded-2xl bg-black/85 border border-emerald-400/35 p-3 shadow-2xl flex flex-col justify-between transform group-hover:scale-105 transition-transform duration-500">
+                    <div className="flex items-center justify-between text-[10px] font-mono">
+                      <span className="text-emerald-400 font-bold tracking-wide">
+                        RUNG RIVALS
+                      </span>
+                      <span className="text-white/50 text-[9px] uppercase tracking-wider">
+                        SOFT → HARD
+                      </span>
+                    </div>
+
+                    {/* Word Ladder Single-Letter Step Preview */}
+                    <div className="my-auto space-y-1.5">
+                      <div className="flex items-center justify-center gap-1.5">
+                        {[
+                          { char: "S", match: false },
+                          { char: "O", match: false },
+                          { char: "R", match: true },
+                          { char: "T", match: false }
+                        ].map((tile, idx) => (
+                          <div
+                            key={idx}
+                            className={`relative w-7 h-8 rounded-lg flex items-center justify-center font-bold text-xs font-mono border ${
+                              tile.match
+                                ? "bg-[#23634e]/80 text-white border-emerald-400/60"
+                                : "bg-white/[0.06] text-white/90 border-white/15"
+                            }`}
+                          >
+                            {tile.char}
+                            {tile.match && (
+                              <span className="absolute bottom-1 w-3.5 h-0.5 rounded-full bg-emerald-300" />
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                      <div className="text-center text-[9px] font-mono text-emerald-200/75">
+                        4,969-Word Graph · BFS Par Hints
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between text-[9px] font-mono text-white/50 border-t border-white/[0.08] pt-1">
+                      <span className="text-emerald-400">PASS &amp; PLAY · VS AI</span>
+                      <span className="text-cyan-400">DAILY LADDER</span>
+                    </div>
+                  </div>
+                )}
+
                 {/* OfferPilot Graphic */}
                 {project.previewGraphic === "offerpilot" && (
                   <div className="relative z-10 w-48 h-36 rounded-2xl bg-black/80 border border-sky-400/30 p-3 shadow-2xl flex flex-col justify-between transform group-hover:scale-105 transition-transform duration-500">
@@ -421,11 +606,8 @@ export function Projects3D() {
                   <div className="flex items-center justify-between gap-3 flex-wrap">
                     <div className="flex items-center gap-3.5 flex-wrap">
                       {/* Primary Link (Live Demo / APK Download / Site) */}
-                      <a
-                        href={project.primaryLink.url}
-                        target={project.primaryLink.url.startsWith("#") ? "_self" : "_blank"}
-                        rel="noreferrer"
-                        download={project.primaryLink.isDownload}
+                      <ProjectActionLink
+                        link={project.primaryLink}
                         className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#00ff99] hover:underline"
                       >
                         {project.primaryLink.isDownload ? (
@@ -434,7 +616,7 @@ export function Projects3D() {
                           <ArrowUpRight className="w-4 h-4" />
                         )}
                         <span>{project.primaryLink.label}</span>
-                      </a>
+                      </ProjectActionLink>
 
                       {/* View Case Study / Details Button */}
                       <button
@@ -494,17 +676,14 @@ export function Projects3D() {
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
-                {/* External Live Link */}
-                <a
-                  href={activeProject.primaryLink.url}
-                  target={activeProject.primaryLink.url.startsWith("#") ? "_self" : "_blank"}
-                  rel="noreferrer"
-                  download={activeProject.primaryLink.isDownload}
+                {/* External or Internal Primary Link */}
+                <ProjectActionLink
+                  link={activeProject.primaryLink}
                   className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#00ff99]/10 border border-[#00ff99]/30 text-xs font-mono font-semibold text-[#00ff99] hover:bg-[#00ff99]/20 transition-colors"
                 >
                   <span>{activeProject.primaryLink.label}</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
+                </ProjectActionLink>
 
                 {/* GitHub Link */}
                 {activeProject.githubUrl && (
@@ -996,8 +1175,179 @@ export function Projects3D() {
               </div>
             )}
 
+            {/* VERYA DETAILED CASE STUDY */}
+            {activeProject.id === "verya" && (
+              <div className="space-y-8 text-white/80 text-xs sm:text-sm">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.08]">
+                    <div className="text-xs font-mono uppercase tracking-wider text-rose-400 font-semibold mb-2 flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
+                      1. The Problem: Cloud-Gated Audio Tools
+                    </div>
+                    <p className="text-white/70 leading-relaxed font-normal">
+                      Turning short memorable moments from local audio or video files into crisp soundboard clips typically forces users into ad-laden editors, remote uploads, or account logins just to trim and share a few seconds of audio.
+                    </p>
+                  </div>
+
+                  <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.08]">
+                    <div className="text-xs font-mono uppercase tracking-wider text-[#78E2CD] font-semibold mb-2 flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#78E2CD]" />
+                      2. The Verya Solution: On-Device Sound Studio
+                    </div>
+                    <p className="text-white/70 leading-relaxed font-normal">
+                      Verya processes selected audio and video files locally on the user&apos;s Android phone using native platform codecs, organizing clips into packs, waveforms, and favourites while offering an optional floating soundboard bubble over user-approved apps.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="p-5 sm:p-6 rounded-2xl bg-[#070914] border border-white/[0.08] space-y-4">
+                  <div className="text-xs font-mono uppercase tracking-wider text-[#78E2CD] font-semibold flex items-center gap-2">
+                    <Volume2 className="w-4 h-4 text-[#78E2CD]" />
+                    <span>Core Systems &amp; Media Pipeline</span>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+                    <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] space-y-2">
+                      <div className="text-xs font-bold text-white flex items-center justify-between">
+                        <span>Native Audio Engine</span>
+                        <span className="text-[10px] font-mono text-[#78E2CD]">MEDIACODEC</span>
+                      </div>
+                      <p className="text-[11px] text-white/60 leading-relaxed">
+                        Decodes audio tracks via MediaExtractor to bounded PCM, scans real sample peaks for waveforms, applies trim edits, and encodes AAC-LC M4A files with MediaMuxer while preserving originals.
+                      </p>
+                    </div>
+
+                    <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] space-y-2">
+                      <div className="text-xs font-bold text-white flex items-center justify-between">
+                        <span>Opt-In Soundboard</span>
+                        <span className="text-[10px] font-mono text-emerald-400">OVERLAY + TILE</span>
+                      </div>
+                      <p className="text-[11px] text-white/60 leading-relaxed">
+                        Uses Android SYSTEM_ALERT_WINDOW and user-granted Usage Access strictly to match foreground package IDs against user-selected apps—plus a Quick Settings tile for one-tap launch.
+                      </p>
+                    </div>
+
+                    <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] space-y-2">
+                      <div className="text-xs font-bold text-white flex items-center justify-between">
+                        <span>Verified ZIP Backups</span>
+                        <span className="text-[10px] font-mono text-cyan-400">SHA-256</span>
+                      </div>
+                      <p className="text-[11px] text-white/60 leading-relaxed">
+                        Exports portable ZIP archives via Storage Access Framework containing audio assets and JSON metadata, validating bounds, duplicate paths, and SHA-256 file hashes on restore.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.08] space-y-2.5">
+                    <div className="text-xs font-mono uppercase tracking-wider text-[#78E2CD] font-semibold flex items-center gap-2">
+                      <Layers className="w-4 h-4 text-[#78E2CD]" />
+                      <span>Room Library &amp; FileProvider Sharing</span>
+                    </div>
+                    <ul className="space-y-2 text-xs text-white/70">
+                      <li className="flex items-start gap-2">
+                        <span className="text-[#78E2CD] font-mono mt-0.5">▹</span>
+                        <span>Serialized Room DB storing clips, tags, categories, custom sticker packs, and playback/share counts.</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-[#78E2CD] font-mono mt-0.5">▹</span>
+                        <span>Scoped temporary read grants via Android FileProvider for WhatsApp and native system share sheets.</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.08] space-y-2.5">
+                    <div className="text-xs font-mono uppercase tracking-wider text-[#00ff99] font-semibold flex items-center gap-2">
+                      <ShieldCheck className="w-4 h-4 text-[#00ff99]" />
+                      <span>PhonePe 1.2.0 Customer Build Privacy</span>
+                    </div>
+                    <ul className="space-y-2 text-xs text-white/70">
+                      <li className="flex items-start gap-2">
+                        <span className="text-[#00ff99] font-mono mt-0.5">▹</span>
+                        <span>Release manifest omits <code className="text-[#78E2CD]">INTERNET</code> permission completely and excludes cloud backups via <code className="text-[#78E2CD]">allowBackup=&quot;false&quot;</code>.</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-[#00ff99] font-mono mt-0.5">▹</span>
+                        <span>Zero ads, analytics SDKs, or user logins; Min SDK 29 (Android 10+) through Target SDK 37.</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* RUNG RIVALS DETAILED CASE STUDY */}
+            {activeProject.id === "rung-rivals" && (
+              <div className="space-y-8 text-white/80 text-xs sm:text-sm">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.08]">
+                    <div className="text-xs font-mono uppercase tracking-wider text-rose-400 font-semibold mb-2 flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
+                      1. The Challenge: Fast Word-Graph Puzzles
+                    </div>
+                    <p className="text-white/70 leading-relaxed font-normal">
+                      Word-ladder duels require instant validation across thousands of dictionary entries, guaranteed puzzle solvability at calibrated difficulties, and fair move-parity balancing across rounds—all without querying an external server.
+                    </p>
+                  </div>
+
+                  <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.08]">
+                    <div className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold mb-2 flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                      2. The Architecture: Wildcard Buckets &amp; BFS
+                    </div>
+                    <p className="text-white/70 leading-relaxed font-normal">
+                      Rung Rivals indexes its bundled 4,969-word lexicon into wildcard pattern buckets at startup and runs Breadth-First Search on the unweighted graph to generate solvability-verified puzzles, Par paths, and AI moves locally in milliseconds.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="p-5 sm:p-6 rounded-2xl bg-[#070914] border border-white/[0.08] space-y-4">
+                  <div className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold flex items-center gap-2">
+                    <Cpu className="w-4 h-4 text-emerald-400" />
+                    <span>Game Engine &amp; Offline Capabilities</span>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+                    <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] space-y-2">
+                      <div className="text-xs font-bold text-white flex items-center justify-between">
+                        <span>BFS Graph Solver</span>
+                        <span className="text-[10px] font-mono text-emerald-400">O(L) NEIGHBORS</span>
+                      </div>
+                      <p className="text-[11px] text-white/60 leading-relaxed">
+                        Wildcard indexing across 1,027 three-letter and 3,942 four-letter English words powers Easy (3–4), Medium (5–6), and Hard (7+) step challenges plus live optimal hints.
+                      </p>
+                    </div>
+
+                    <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] space-y-2">
+                      <div className="text-xs font-bold text-white flex items-center justify-between">
+                        <span>Three Offline Modes</span>
+                        <span className="text-[10px] font-mono text-cyan-400">CAPACITOR 8</span>
+                      </div>
+                      <p className="text-[11px] text-white/60 leading-relaxed">
+                        Pass &amp; Play 1v1 on one phone, 3-tier Vs. Computer AI, and deterministic Daily Ladder—with Best-of-3/5 opener alternation, turn timers, and Casual/Sudden-Death rules.
+                      </p>
+                    </div>
+
+                    <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] space-y-2">
+                      <div className="text-xs font-bold text-white flex items-center justify-between">
+                        <span>Zero-Tracker Release</span>
+                        <span className="text-[10px] font-mono text-[#00ff99]">9/9 TESTS PASS</span>
+                      </div>
+                      <p className="text-[11px] text-white/60 leading-relaxed">
+                        Live online rooms are hidden on native Android in the PhonePe release. Theme, audio, active match, and daily state stay in local device storage with zero ads or analytics.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
             {/* OTHER PROJECTS INSPECTION FALLBACK */}
-            {activeProject.id !== "jobhunter" && activeProject.id !== "lexora" && (
+            {activeProject.id !== "jobhunter" &&
+              activeProject.id !== "lexora" &&
+              activeProject.id !== "verya" &&
+              activeProject.id !== "rung-rivals" && (
               <div className="space-y-6 text-white/80 text-xs sm:text-sm">
                 <p className="text-sm text-white/70 leading-relaxed font-normal">
                   {activeProject.description}
@@ -1100,12 +1450,9 @@ export function Projects3D() {
 
             {/* Modal Bottom Action Footer */}
             <div className="pt-6 mt-8 border-t border-white/[0.1] flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <a
-                  href={activeProject.primaryLink.url}
-                  target={activeProject.primaryLink.url.startsWith("#") ? "_self" : "_blank"}
-                  rel="noreferrer"
-                  download={activeProject.primaryLink.isDownload}
+              <div className="flex items-center gap-3 flex-wrap">
+                <ProjectActionLink
+                  link={activeProject.primaryLink}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#00ff99] text-[#000319] text-xs font-bold font-mono tracking-wide hover:bg-[#00e68a] transition-all shadow-lg shadow-[#00ff99]/20"
                 >
                   {activeProject.primaryLink.isDownload ? (
@@ -1114,7 +1461,17 @@ export function Projects3D() {
                     <ArrowUpRight className="w-4 h-4" />
                   )}
                   <span>{activeProject.primaryLink.label}</span>
-                </a>
+                </ProjectActionLink>
+
+                {activeProject.privacyUrl && activeProject.privacyUrl !== activeProject.primaryLink.url && (
+                  <Link
+                    href={activeProject.privacyUrl}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-xs font-mono font-medium text-white transition-colors"
+                  >
+                    <ShieldCheck className="w-4 h-4 text-[#00ff99]" />
+                    <span>Privacy Policy</span>
+                  </Link>
+                )}
 
                 {activeProject.githubUrl && (
                   <a
